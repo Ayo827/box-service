@@ -22,6 +22,10 @@ java -jar target/box-service-0.0.1-SNAPSHOT.jar
 
 The service starts on `http://localhost:8080`. Set the `PORT` environment variable to use another port.
 
+### Web page
+
+Open `http://localhost:8080` to use the service in a browser: list and filter boxes, create a box, load items, check battery and load, and move a box through its states. It is a small extra on top of the REST API (plain HTML, CSS and JavaScript in [static/](src/main/resources/static/), no build step). All rules are enforced by the API, not by the page.
+
 ### Docker (optional)
 
 ```

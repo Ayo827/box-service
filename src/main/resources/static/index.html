@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Box Dispatch</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Box Dispatch</h1>
+    <button type="button" id="new-box" class="primary">New box</button>
+  </header>
+
+  <p id="message" role="status" aria-live="polite" hidden></p>
+
+  <main>
+    <section aria-labelledby="boxes-heading">
+      <div class="toolbar">
+        <h2 id="boxes-heading">Boxes</h2>
+        <label class="check"><input type="checkbox" id="available-only"> Available for loading only</label>
+        <button type="button" id="refresh">Refresh</button>
+      </div>
+      <ul id="boxes"></ul>
+      <p id="boxes-empty" class="muted">Loading boxes…</p>
+    </section>
+
+    <section id="details" aria-label="Box details">
+      <p class="muted">Select a box to see its items and load it.</p>
+    </section>
+  </main>
+
+  <dialog id="create-dialog" aria-labelledby="create-heading">
+    <form id="create-form">
+      <h2 id="create-heading">New box</h2>
+      <label>Reference
+        <input name="txref" required maxlength="20" pattern="[A-Za-z0-9_\-]+" autocomplete="off"
+               title="Letters, numbers, - and _ only">
+        <small>Up to 20 letters, numbers, - or _</small>
+      </label>
+      <label>Weight limit (grams)
+        <input name="weightLimit" type="number" required min="1" max="500" step="1" value="500">
+      </label>
+      <label>Battery (%)
+        <input name="batteryCapacity" type="number" required min="0" max="100" step="1" value="100">
+      </label>
+      <p class="error" id="create-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="create-cancel">Cancel</button>
+        <button type="submit" class="primary">Create box</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

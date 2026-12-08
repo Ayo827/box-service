@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -45,6 +46,13 @@ class BoxApiTest {
 
     private ResultActions postJson(String url, String body) throws Exception {
         return mvc.perform(post(url).contentType(MediaType.APPLICATION_JSON).content(body));
+    }
+
+    @Test
+    void servesTheWebPage() throws Exception {
+        mvc.perform(get("/")).andExpect(forwardedUrl("index.html"));
+        mvc.perform(get("/app.js")).andExpect(status().isOk());
+        mvc.perform(get("/styles.css")).andExpect(status().isOk());
     }
 
     @Test
