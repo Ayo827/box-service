@@ -20,7 +20,16 @@ After building, you can also run the jar:
 java -jar target/box-service-0.0.1-SNAPSHOT.jar
 ```
 
-The service starts on `http://localhost:8080`.
+The service starts on `http://localhost:8080`. Set the `PORT` environment variable to use another port.
+
+### Docker (optional)
+
+```
+docker build -t box-service .
+docker run --rm -p 8080:8080 box-service
+```
+
+To deploy on [Render](https://render.com), create a Web Service from this repository with Docker as the language. The H2 console is turned off in the container. Data is in memory, so it resets on every restart, and the API has no authentication.
 
 ## API
 
