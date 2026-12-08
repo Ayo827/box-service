@@ -11,7 +11,5 @@ FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /app/target/box-service-*.jar app.jar
 USER 1000
-# The database console is a local development aid, so it is off in containers
-ENV SPRING_H2_CONSOLE_ENABLED=false
 EXPOSE 8080
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "app.jar"]

@@ -29,7 +29,7 @@ docker build -t box-service .
 docker run --rm -p 8080:8080 box-service
 ```
 
-To deploy on [Render](https://render.com), create a Web Service from this repository with Docker as the language. The H2 console is turned off in the container. Data is in memory, so it resets on every restart, and the API has no authentication.
+To deploy on [Render](https://render.com), create a Web Service from this repository with Docker as the language. Data is in memory, so it resets on every restart, and the API has no authentication.
 
 ## API
 
@@ -118,7 +118,7 @@ The database is recreated on every start from [schema.sql](src/main/resources/sc
 | BOX-005 | 200g  | 90%     | LOADED     | 200g   | no, full |
 | BOX-006 | 500g  | 45%     | DELIVERING | 120g   | no, out on delivery |
 
-You can browse the database at `http://localhost:8080/h2-console` with JDBC URL `jdbc:h2:mem:boxes`, user `sa`, no password.
+To see the current boxes while the service is running, open `http://localhost:8080/api/boxes`.
 
 ## Assumptions
 
